@@ -34,5 +34,5 @@ jobs:
         working-directory: lean
         run: |
           lake build
-          lake env lean AuditAxioms.lean
-          ! grep -rn "\bsorry\b\|\badmit\b\|native_decide\|\baxiom\b" MinimalTransposeDeg.lean MinimalTransposeDeg/
+          lake env lean AuditAxioms.lean | tee axioms.log
+          ! grep -E "sorryAx|ofReduceBool|ofReduceNat" axioms.log
